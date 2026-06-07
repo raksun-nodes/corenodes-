@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Corenodes | Free Minecraft & Game Server Hosting</title>
+  <!-- Google Fonts + Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #05070c;
+      color: #eef2ff;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    /* ========= ANIMATIONS ========= */
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+      100% { transform: translateY(0px); }
+    }
+
+    @keyframes pulseGlow {
+      0% { box-shadow: 0 0 0 0 rgba(45, 212, 191, 0.4); }
+      70% { box-shadow: 0 0 0 15px rgba(45, 212, 191, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(45, 212, 191, 0); }
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* floating badge */
+    .free-badge {
+      animation: float 3s ease-in-out infinite;
+      display: inline-block;
+      background: #0f172f;
+      padding: 6px 18px;
+      border-radius: 60px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #5eead4;
+      border: 1px solid #2dd4bf;
+      margin-bottom: 20px;
+    }
+
+    /* gradient animated hero background */
+    .hero {
+      background: radial-gradient(circle at 30% 10%, rgba(20, 184, 166, 0.08), rgba(2, 8, 23, 0.9));
+      background-size: 200% 200%;
+      animation: gradientShift 12s ease infinite;
+      padding-top: 100px;
+      padding-bottom: 60px;
+      text-align: center;
+      border-radius: 0 0 48px 48px;
+    }
+
+    /* stat numbers appear with pulse */
+    .stat-number {
+      font-size: 2.7rem;
+      font-weight: 800;
+      color: white;
+      display: inline-block;
+      animation: pulseGlow 2s infinite;
+      transition: transform 0.2s;
+    }
+
+    /* cards hover + scale animation */
+    .card {
+      background: rgba(18, 22, 35, 0.8);
+      backdrop-filter: blur(4px);
+      border-radius: 32px;
+      padding: 28px 22px;
+      border: 1px solid rgba(45, 212, 191, 0.25);
+      transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    }
+    .card:hover {
+      border-color: #2dd4bf;
+      transform: translateY(-8px) scale(1.02);
+      background: rgba(22, 28, 45, 0.95);
+      box-shadow: 0 20px 35px -12px rgba(45, 212, 191, 0.3);
+    }
+
+    /* fade-up on sections (optional, but adds life) */
+    section {
+      padding: 80px 0;
+      border-bottom: 1px solid rgba(0, 200, 255, 0.1);
+      animation: fadeSlideUp 0.8s ease-out forwards;
+      opacity: 0; /* start invisible, then animate */
+      animation-fill-mode: forwards;
+    }
+
+    /* stagger children delay for smoother feel */
+    section:nth-child(1) { animation-delay: 0.05s; }
+    section:nth-child(2) { animation-delay: 0.1s; }
+    section:nth-child(3) { animation-delay: 0.15s; }
+    section:nth-child(4) { animation-delay: 0.2s; }
+    section:nth-child(5) { animation-delay: 0.25s; }
+    section:nth-child(6) { animation-delay: 0.3s; }
+    section:nth-child(7) { animation-delay: 0.35s; }
+    section:nth-child(8) { animation-delay: 0.4s; }
+    section:nth-child(9) { animation-delay: 0.45s; }
+    section:nth-child(10) { animation-delay: 0.5s; }
+
+    /* button subtle hover animation */
+    .btn-primary {
+      background: linear-gradient(105deg, #0f766e, #14b8a6);
+      border: none;
+      padding: 12px 28px;
+      border-radius: 40px;
+      font-weight: 600;
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 20px rgba(20, 184, 166, 0.3);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-primary:hover {
+      transform: translateY(-3px) scale(1.02);
+      background: linear-gradient(105deg, #0d5b54, #0f766e);
+      box-shadow: 0 12px 28px rgba(20, 184, 166, 0.6);
+    }
+
+    /* pulse animation on CTA section */
+    .cta-glow {
+      transition: all 0.2s;
+    }
+    .cta-glow:hover {
+      animation: pulseGlow 1s infinite;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section-title {
+      font-size: 2.2rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #ffffff, #2dd4bf);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      margin-bottom: 16px;
+      letter-spacing: -0.3px;
+    }
+
+    .section-sub {
+      color: #94a3b8;
+      font-size: 1.1rem;
+      max-width: 700px;
+      margin-bottom: 48px;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid #2dd4bf;
+      padding: 12px 28px;
+      border-radius: 40px;
+      font-weight: 600;
+      color: #99f6e4;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-outline:hover {
+      background: rgba(45, 212, 191, 0.15);
+      border-color: #5eead4;
+      color: white;
+      transform: scale(1.02);
+    }
+
+    /* grids and other unchanged styles */
+    .grid-4, .grid-3, .grid-stats, .steps-grid {
+      display: grid;
+      gap: 28px;
+    }
+    .grid-4 { grid-template-columns: repeat(4, 1fr); }
+    .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    .grid-stats { grid-template-columns: repeat(4, 1fr); gap: 24px; }
+    
+    .stat-card {
+      text-align: center;
+      background: linear-gradient(145deg, #0b1020, #06090f);
+      border-radius: 28px;
+      padding: 28px 12px;
+      border-bottom: 3px solid #2dd4bf;
+      transition: transform 0.3s;
+    }
+    .stat-card:hover {
+      transform: translateY(-5px);
+    }
+    .stat-label {
+      color: #8f9bb5;
+      margin-top: 8px;
+      font-weight: 500;
+    }
+    .hero h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      background: linear-gradient(125deg, #ffffff, #5eead4);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      letter-spacing: -1px;
+    }
+    .hero-desc {
+      font-size: 1.2rem;
+      color: #cbd5e6;
+      max-width: 650px;
+      margin: 20px auto;
+    }
+    .button-group {
+      display: flex;
+      gap: 18px;
+      justify-content: center;
+      margin-top: 32px;
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 18px;
+      margin-top: 32px;
+    }
+    .badge {
+      background: #0f172f;
+      padding: 8px 20px;
+      border-radius: 60px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      border: 1px solid #1e3a3a;
+      transition: all 0.2s;
+    }
+    .badge:hover {
+      transform: translateY(-2px);
+      border-color: #2dd4bf;
+    }
+    .steps-grid {
+      grid-template-columns: repeat(6, 1fr);
+      margin: 40px 0;
+    }
+    .step-item {
+      background: #0f1322;
+      border-radius: 24px;
+      padding: 20px 8px;
+      text-align: center;
+      border: 1px solid #1f3a3a;
+      transition: transform 0.2s;
+    }
+    .step-item:hover {
+      transform: translateY(-4px);
+      border-color: #2dd4bf;
+    }
+    .step-number {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #2dd4bf;
+      font-family: monospace;
+    }
+    .panel-mock, .terminal-bar, .mods-area, .monitor-grid, .twin-features, footer {
+      /* keep existing styling, only adding animation to certain elements */
+    }
+    .panel-mock {
+      background: #0c1020;
+      border-radius: 36px;
+      padding: 28px;
+      border: 1px solid #2b4a4a;
+      margin-top: 20px;
+      transition: box-shadow 0.3s;
+    }
+    .panel-mock:hover {
+      box-shadow: 0 0 20px rgba(45, 212, 191, 0.2);
+    }
+    .metric-fill {
+      background: linear-gradient(90deg, #2dd4bf, #5eead4);
+      width: 68%;
+      height: 10px;
+      border-radius: 40px;
+      transition: width 0.5s ease-out;
+    }
+    @media (max-width: 1000px) {
+      .grid-4, .grid-3, .grid-stats, .steps-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .steps-grid { grid-template-columns: repeat(3,1fr); }
+      .hero h1 { font-size: 2.5rem; }
+    }
+    @media (max-width: 680px) {
+      .grid-4, .grid-3, .grid-stats, .steps-grid {
+        grid-template-columns: 1fr;
+      }
+      .button-group { flex-direction: column; align-items: center; }
+      .twin-features { flex-direction: column; }
+      .monitor-grid { grid-template-columns: 1fr; }
+    }
+    footer {
+      background: #02040c;
+      padding: 48px 0;
+      text-align: center;
+      color: #5f7f9e;
+    }
+    a { text-decoration: none; }
+    i { margin-right: 4px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Hero Section with animated gradient background -->
+    <section class="hero">
+      <div class="free-badge"><i class="fas fa-gem"></i> 100% FREE FOREVER — NO CREDIT CARD</div>
+      <h1>Corenodes</h1>
+      <div class="hero-tag" style="font-size:1.4rem; font-weight:600; color:#5eead4;">Free. Powerful. Game Server Hosting.</div>
+      <p class="hero-desc">Launch your Minecraft & game servers in seconds with zero cost. Enterprise DDoS protection, full control panel, and blazing performance — all free.</p>
+      <div class="button-group">
+        <a href="#" class="btn-primary"><i class="fas fa-rocket"></i> Get started →</a>
+        <a href="#" class="btn-outline"><i class="fas fa-cog"></i> Learn More →</a>
+      </div>
+      <div class="badge-row">
+        <span class="badge"><i class="fas fa-map-marker-alt"></i> Global Network</span>
+        <span class="badge"><i class="fas fa-server"></i> 15K+ free servers</span>
+        <span class="badge"><i class="fas fa-chart-line"></i> +8% today</span>
+        <span class="badge"><i class="fas fa-shield-alt"></i> DDoS Defense</span>
+      </div>
+    </section>
+
+    <!-- Quick features cards with hover animation -->
+    <section>
+      <div class="grid-4">
+        <div class="card"><div class="card-icon"><i class="fas fa-bolt"></i></div><h3>Quick Setup</h3><p>Launch your game server in under 60 seconds — no config hassle, 1-click deploy.</p></div>
+        <div class="card"><div class="card-icon"><i class="fas fa-shield-virus"></i></div><h3>DDoS Defense</h3><p>Enterprise-level protection for your servers, free for every user.</p></div>
+        <div class="card"><div class="card-icon"><i class="fas fa-chart-simple"></i></div><h3>99.99% Uptime</h3><p>Reliable hosting infrastructure with guaranteed uptime SLA.</p></div>
+        <div class="card"><div class="card-icon"><i class="fas fa-headset"></i></div><h3>24/7 Expert Support</h3><p>Free assistance whenever you need — community & ticket system.</p></div>
+      </div>
+    </section>
+
+    <!-- Why Choose Corenodes (cards with animation) -->
+    <section>
+      <h2 class="section-title">Why Choose Corenodes?</h2>
+      <p class="section-sub">Enjoy unmatched performance, zero cost, and full creative freedom.</p>
+      <div class="grid-3">
+        <div class="card"><div class="card-icon"><i class="fas fa-tachometer-alt"></i></div><h3>Peak Performance</h3><p>Ultra-smooth, lag-free gameplay with high‑frequency CPUs and NVMe storage — all free.</p></div>
+        <div class="card"><div class="card-icon"><i class="fas fa-clock"></i></div><h3>Quick Setup</h3><p>Fast, hassle-free server launch: choose your game, hit start, invite friends.</p></div>
+        <div class="card"><div class="card-icon"><i class="fas fa-coins"></i></div><h3>Flexible & Free</h3><p>No hidden fees, scalable free resources for every gamer's needs. Upgrade anytime — always a free tier.</p></div>
+      </div>
+    </section>
+
+    <!-- Experience the Corenodes Advantage (steps) -->
+    <section>
+      <h2 class="section-title">⚡ Experience the Corenodes Advantage</h2>
+      <div class="steps-grid">
+        <div class="step-item"><div class="step-number">01</div><div class="step-text">Strong DDoS Defense</div></div>
+        <div class="step-item"><div class="step-number">02</div><div class="step-text">High-Speed CPUs</div></div>
+        <div class="step-item"><div class="step-number">03</div><div class="step-text">Free Forever Tier</div></div>
+        <div class="step-item"><div class="step-number">04</div><div class="step-text">One-Click Modpacks</div></div>
+        <div class="step-item"><div class="step-number">05</div><div class="step-text">Global Low Latency</div></div>
+        <div class="step-item"><div class="step-number">06</div><div class="step-text">No Credit Card</div></div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 30px; justify-content: space-between; margin-top: 30px;">
+        <div class="card" style="flex:1;"><i class="fas fa-shield-haltered" style="font-size: 2rem; color:#2dd4bf;"></i><h3 style="margin: 12px 0 8px;">Robust DDoS Protection</h3><p>ML-powered mitigation keeps your game online 24/7 against any attack.</p></div>
+        <div class="card" style="flex:1;"><i class="fas fa-microchip" style="font-size: 2rem; color:#2dd4bf;"></i><h3 style="margin: 12px 0 8px;">High-Speed CPUs</h3><p>Latest-gen AMD Ryzen processors with up to 5.2GHz boost for demanding servers.</p></div>
+      </div>
+    </section>
+
+    <!-- Stats with pulse animation -->
+    <section>
+      <div class="grid-stats">
+        <div class="stat-card"><div class="stat-number">1k+</div><div class="stat-label">Active Free Services</div></div>
+        <div class="stat-card"><div class="stat-number">60+</div><div class="stat-label">Server Plans</div></div>
+        <div class="stat-card"><div class="stat-number">20+</div><div class="stat-label">Games Supported</div></div>
+        <div class="stat-card"><div class="stat-number">3k+</div><div class="stat-label">Satisfied Customers</div></div>
+      </div>
+    </section>
+
+    <!-- Powerful Control Panel + mod installer (animated panel) -->
+    <section>
+      <h2 class="section-title">🎮 Powerful Control Panel — Everything You Need</h2>
+      <div class="panel-mock">
+        <div class="panel-menu">
+          <span class="panel-tag"><i class="fas fa-terminal"></i> Console Access</span>
+          <span class="panel-tag"><i class="fas fa-cubes"></i> Mods Installer</span>
+          <span class="panel-tag"><i class="fas fa-plug"></i> Plugin Installer</span>
+          <span class="panel-tag"><i class="fas fa-check-circle"></i> Votifier Tester</span>
+          <span class="panel-tag"><i class="fas fa-sliders-h"></i> Config & Properties</span>
+          <span class="panel-tag"><i class="fas fa-code-branch"></i> Version Changer</span>
+          <span class="panel-tag"><i class="fas fa-egg"></i> Egg Changer</span>
+        </div>
+        <div class="terminal-bar">
+          <div class="cmd-line"><i class="fas fa-dollar-sign"></i> panel.corenodes.com > Type a command...</div>
+          <div class="action-buttons">
+            <span class="btn-outline" style="padding:8px 20px; font-size:0.9rem;"><i class="fas fa-play"></i> START</span>
+            <span class="btn-outline" style="padding:8px 20px; font-size:0.9rem;"><i class="fas fa-sync-alt"></i> RESTART</span>
+          </div>
+        </div>
+        <div class="mods-area">
+          <div class="search-mod"><i class="fas fa-search"></i> <strong>Search Mods</strong><div style="margin: 16px 0;"><span style="background:#1f2a3a; padding:6px 12px; border-radius:30px; display:inline-block; margin-right:8px;">Modrinth</span><span style="background:#1f2a3a; padding:6px 12px; border-radius:30px;">All Versions</span></div><div><i class="fas fa-download"></i> Downloads: 137.7M+</div><div style="margin-top: 16px;"><button class="btn-primary" style="padding:8px 20px;">Install Mod</button></div></div>
+          <div class="mod-list"><div class="mod-item"><span><i class="fab fa-java"></i> <strong>Lithium</strong> — jelysqud3</span> <span><i class="fas fa-download"></i> 100.6M <button class="btn-outline" style="padding:6px 16px;">Install</button></span></div><div class="mod-item"><span><i class="fas fa-cog"></i> <strong>YetAnotherConfigLib (YACL)</strong></span> <span><i class="fas fa-download"></i> 90.6M <button class="btn-outline" style="padding:6px 16px;">Install</button></span></div><div class="mod-item"><span><i class="fas fa-map"></i> <strong>Xaero's Minimap</strong> — thexaero</span> <span><i class="fas fa-download"></i> 137.7M <button class="btn-outline" style="padding:6px 16px;">Install</button></span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Real-time monitoring + advanced features -->
+    <section>
+      <div class="twin-features">
+        <div class="twin-card"><i class="fas fa-chart-line" style="font-size:2rem; color:#2dd4bf;"></i><h3 style="margin: 12px 0;">Real-time Monitoring</h3><p>Monitor CPU, memory, disk, and network usage in real time with detailed metrics.</p><div class="monitor-grid"><div><span>CPU Usage</span><div class="metric-bar"><div class="metric-fill" style="width: 42%;"></div></div></div><div><span>Memory</span><div class="metric-bar"><div class="metric-fill" style="width: 58%;"></div></div></div><div><span>Disk</span><div class="metric-bar"><div class="metric-fill" style="width: 33%;"></div></div></div><div><span>Network</span><div class="metric-bar"><div class="metric-fill" style="width: 71%;"></div></div></div></div></div>
+        <div class="twin-card"><i class="fas fa-code" style="font-size:2rem; color:#2dd4bf;"></i><h3 style="margin: 12px 0;">Advanced Console & File Management</h3><p>Full terminal access, command history, syntax highlighting, built-in file manager with drag‑and‑drop and zip handling.</p><div style="margin-top: 20px;"><i class="fas fa-database"></i> MySQL support + automated backups</div></div>
+      </div>
+    </section>
+
+    <!-- Enterprise Infrastructure animated background -->
+    <section>
+      <div style="background: radial-gradient(circle at 10% 20%, #0c1428, #020617); border-radius: 48px; padding: 48px 32px; text-align: center; transition: all 0.3s;">
+        <h2 style="font-size: 2rem;">⚙️ Built for Performance. Optimized for Gaming.</h2>
+        <p style="color:#99f6e4; margin: 16px 0;">Enterprise-grade infrastructure — free for all users.</p>
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 36px; margin-top: 36px;">
+          <div><i class="fas fa-microchip"></i> AMD Ryzen™ latest-gen<br>Up to 5.2GHz Turbo</div>
+          <div><i class="fas fa-memory"></i> PCIe Gen4 NVMe Storage<br>Ultra-fast I/O</div>
+          <div><i class="fas fa-shield-alt"></i> Multi-layer DDoS Protection<br>ML‑powered mitigation</div>
+          <div><i class="fas fa-dharmachakra"></i> DDR5-4800 ECC RAM<br>Zero downtime</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Database & extra panel features -->
+    <section>
+      <div class="grid-3">
+        <div class="card"><i class="fas fa-database card-icon"></i><h3>Database Access</h3><p>Direct MySQL management, automated backups, and phpMyAdmin integration — free tier included.</p></div>
+        <div class="card"><i class="fas fa-folder-open card-icon"></i><h3>File Manager</h3><p>Drag & drop uploads, built-in code editor, zip/unzip, FTP/SFTP support.</p></div>
+        <div class="card"><i class="fas fa-chalkboard-user card-icon"></i><h3>One-Click Mod/Plugin Install</h3><p>CurseForge & Modrinth integration — install any modpack instantly.</p></div>
+      </div>
+    </section>
+
+    <!-- Call to action - with glowing pulse on hover -->
+    <section style="text-align: center;">
+      <div class="cta-glow" style="background: linear
